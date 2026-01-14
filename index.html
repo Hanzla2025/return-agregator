@@ -8,139 +8,321 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
     <style>
         :root {
-            --primary-color: #667eea;
-            --secondary-color: #764ba2;
-            --success-color: #10b981;
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --accent-color: #4cc9f0;
+            --success-color: #2ec4b6;
+            --warning-color: #ff9f1c;
+            --danger-color: #e71d36;
             --light-bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-primary: #212529;
+            --text-secondary: #6c757d;
+            --border-color: #e0e0e0;
+            --table-header-bg: #f1f5f9;
+            --category-header-bg: #f8fafc;
         }
         
-        .dashboard-card {
+        body {
+            background-color: #f5f7fb;
+            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+        }
+        
+        /* Header & Navigation */
+        .dashboard-header {
             background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             color: white;
-            border-radius: 15px;
-            padding: 25px;
-            margin-bottom: 30px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
+            padding: 1.5rem 0;
+            margin-bottom: 2rem;
+            border-radius: 0 0 15px 15px;
+            box-shadow: 0 4px 20px rgba(67, 97, 238, 0.15);
         }
         
-        .dashboard-card:hover {
-            transform: translateY(-5px);
-        }
-        
-        .table-container {
+        /* Search Bar */
+        .search-container {
             background: white;
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-            border: 1px solid #e9ecef;
-        }
-        
-        .filter-section {
-            background: var(--light-bg);
-            border-radius: 10px;
-            padding: 25px;
-            margin-bottom: 25px;
-            border: 1px solid #dee2e6;
-        }
-        
-        .loading {
-            text-align: center;
-            padding: 40px;
-            color: #666;
-        }
-        
-        .badge-custom {
-            font-size: 0.9em;
-            padding: 6px 12px;
-            border-radius: 20px;
-        }
-        
-        .table-hover tbody tr:hover {
-            background-color: rgba(102, 126, 234, 0.05);
-        }
-        
-        .stat-number {
-            font-size: 3.5rem;
-            font-weight: 700;
-            line-height: 1;
-            margin: 10px 0;
-        }
-        
-        .refresh-btn {
-            position: relative;
+            border-radius: 50px;
+            padding: 0.5rem 1.5rem;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            border: 2px solid transparent;
             transition: all 0.3s ease;
         }
         
-        .refresh-btn:hover {
-            transform: rotate(15deg);
+        .search-container:focus-within {
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 20px rgba(67, 97, 238, 0.2);
         }
         
-        .refresh-btn.loading {
-            animation: spin 1s linear infinite;
+        .search-container input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 1rem;
+            color: var(--text-primary);
         }
         
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+        .search-container input::placeholder {
+            color: var(--text-secondary);
+        }
+        
+        /* Category Cards */
+        .category-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            margin-bottom: 2rem;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .category-header {
+            background: var(--category-header-bg);
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .category-header h4 {
+            margin: 0;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .category-total {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        /* Tables inside cards */
+        .category-table {
+            margin: 0;
+            width: 100%;
+        }
+        
+        .category-table thead th {
+            background: var(--table-header-bg);
+            border-bottom: 2px solid var(--border-color);
+            font-weight: 600;
+            color: var(--text-secondary);
+            padding: 1rem 1.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .category-table tbody tr {
+            transition: background-color 0.2s ease;
+        }
+        
+        .category-table tbody tr:hover {
+            background-color: rgba(67, 97, 238, 0.05);
+        }
+        
+        .category-table tbody td {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            vertical-align: middle;
+        }
+        
+        .category-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* Stats Cards */
+        .stats-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            line-height: 1;
+            margin: 0.5rem 0;
+            color: var(--primary-color);
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
         }
         
         .filter-label {
             font-weight: 600;
-            color: #495057;
-            margin-bottom: 8px;
-            display: block;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
         }
         
-        .form-select:focus, .form-control:focus {
-            border-color: var(--primary-color);
-            box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
-        }
-        
+        /* Buttons */
         .btn-primary {
             background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
             border: none;
-            padding: 12px 24px;
+            padding: 0.75rem 1.5rem;
             font-weight: 600;
+            border-radius: 8px;
             transition: all 0.3s ease;
         }
         
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
         }
         
+        .btn-outline-secondary {
+            border-color: var(--border-color);
+            color: var(--text-secondary);
+        }
+        
+        /* Badges */
+        .badge-custom {
+            font-size: 0.85rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+        
+        .badge-custom.primary {
+            background: rgba(67, 97, 238, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .badge-custom.success {
+            background: rgba(46, 196, 182, 0.1);
+            color: var(--success-color);
+        }
+        
+        .badge-custom.warning {
+            background: rgba(255, 159, 28, 0.1);
+            color: var(--warning-color);
+        }
+        
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(67, 97, 238, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary-color);
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* No results state */
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-secondary);
+        }
+        
+        .no-results i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        /* Active filters display */
         .active-filters {
-            background: #e7f5ff;
+            background: rgba(67, 97, 238, 0.05);
             border-left: 4px solid var(--primary-color);
-            padding: 15px;
+            padding: 1rem;
             border-radius: 8px;
-            margin-bottom: 20px;
+            margin-top: 1rem;
+        }
+        
+        /* Color indicators for visual categories */
+        .color-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .dashboard-header {
+                padding: 1rem 0;
+            }
+            
+            .category-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+            
+            .category-table {
+                font-size: 0.9rem;
+            }
+            
+            .category-table thead th,
+            .category-table tbody td {
+                padding: 0.75rem 1rem;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container-fluid py-4">
-        <!-- Header -->
-        <div class="row mb-4">
-            <div class="col-12">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <h1 class="h2 mb-1"><i class="bi bi-pie-chart-fill me-2" style="color: var(--primary-color);"></i>Bakery Returns Dashboard</h1>
-                        <p class="text-muted mb-0">Track and analyze returned items by date and location</p>
-                    </div>
-                    <div>
-                        <button onclick="loadFilterOptions()" class="btn btn-outline-secondary me-2">
-                            <i class="bi bi-arrow-clockwise"></i> Refresh Filters
-                        </button>
-                        <button onclick="exportData()" class="btn btn-success">
-                            <i class="bi bi-download"></i> Export
-                        </button>
+    <!-- Header -->
+    <div class="dashboard-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <h1 class="h2 mb-1"><i class="bi bi-pie-chart-fill me-2"></i>Bakery Returns Dashboard</h1>
+                    <p class="mb-0 opacity-75">Track and analyze returned items by category and location</p>
+                </div>
+                <div class="col-md-6">
+                    <div class="search-container mt-3 mt-md-0">
+                        <div class="d-flex align-items-center">
+                            <i class="bi bi-search me-2 text-muted"></i>
+                            <input type="text" id="searchInput" placeholder="Search items by name, category, or flavour...">
+                            <select id="searchCategory" class="border-0 ps-2 ms-2" style="background: transparent; outline: none;">
+                                <option value="all">All Categories</option>
+                                <!-- Will be populated dynamically -->
+                            </select>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-        
+    </div>
+    
+    <div class="container pb-5">
         <!-- Status Messages -->
         <div id="statusMessage" class="alert alert-info alert-dismissible fade show" style="display: none;" role="alert">
             <span id="statusText"></span>
@@ -158,8 +340,8 @@
                 <div class="col-md-3">
                     <label class="filter-label"><i class="bi bi-calendar3 me-1"></i>Select Date</label>
                     <div class="input-group">
-                        <span class="input-group-text"><i class="bi bi-calendar-event"></i></span>
-                        <select id="dateFilter" class="form-select">
+                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-calendar-event"></i></span>
+                        <select id="dateFilter" class="form-select border-start-0">
                             <option value="all">All Dates</option>
                             <option value="today">Today</option>
                             <option value="yesterday">Yesterday</option>
@@ -172,8 +354,8 @@
                 <div class="col-md-3">
                     <label class="filter-label"><i class="bi bi-geo-alt me-1"></i>Select Location</label>
                     <div class="input-group">
-                        <span class="input-group-text"><i class="bi bi-shop"></i></span>
-                        <select id="locationFilter" class="form-select">
+                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-shop"></i></span>
+                        <select id="locationFilter" class="form-select border-start-0">
                             <option value="all">All Locations</option>
                             <!-- Locations will be loaded dynamically -->
                         </select>
@@ -183,8 +365,8 @@
                 <div class="col-md-3">
                     <label class="filter-label"><i class="bi bi-funnel me-1"></i>Date Range</label>
                     <div class="input-group">
-                        <span class="input-group-text"><i class="bi bi-calendar-range"></i></span>
-                        <select id="dateRangeFilter" class="form-select">
+                        <span class="input-group-text bg-white border-end-0"><i class="bi bi-calendar-range"></i></span>
+                        <select id="dateRangeFilter" class="form-select border-start-0">
                             <option value="all">All Time</option>
                             <option value="last7days">Last 7 Days</option>
                             <option value="last30days">Last 30 Days</option>
@@ -195,9 +377,9 @@
                 </div>
                 
                 <div class="col-md-3 d-flex align-items-end">
-                    <button onclick="loadData()" class="btn btn-primary w-100 refresh-btn" id="loadButton">
+                    <button onclick="loadData()" class="btn btn-primary w-100" id="loadButton">
                         <i class="bi bi-search me-2"></i>Load Data
-                        <span id="loadingSpinner" class="spinner-border spinner-border-sm ms-2" style="display: none;"></span>
+                        <span id="loadingSpinner" class="ms-2" style="display: none;"></span>
                     </button>
                 </div>
             </div>
@@ -216,73 +398,49 @@
             </div>
         </div>
         
-        <!-- Summary Card -->
-        <div class="dashboard-card">
-            <div class="row align-items-center">
-                <div class="col-md-8">
-                    <h5 class="mb-2"><i class="bi bi-box-seam me-2"></i>Total Returns</h5>
+        <!-- Stats Row -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <div class="stat-label">Total Returns</div>
                     <div class="stat-number" id="totalReturns">0</div>
-                    <p id="filterInfo" class="mb-0 opacity-75">
-                        <i class="bi bi-info-circle me-1"></i>Select filters and click "Load Data"
-                    </p>
+                    <div class="text-muted small" id="filterInfo">Select filters and load data</div>
                 </div>
-                <div class="col-md-4 text-end">
-                    <div class="bg-white bg-opacity-25 p-3 rounded d-inline-block">
-                        <i class="bi bi-graph-up-arrow display-6 opacity-75"></i>
-                    </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <div class="stat-label">Categories</div>
+                    <div class="stat-number" id="totalCategories">0</div>
+                    <div class="text-muted small">Unique categories</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <div class="stat-label">Items</div>
+                    <div class="stat-number" id="totalItems">0</div>
+                    <div class="text-muted small">Total items returned</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stats-card">
+                    <div class="stat-label">Avg. per Category</div>
+                    <div class="stat-number" id="avgPerCategory">0</div>
+                    <div class="text-muted small">Average returns</div>
                 </div>
             </div>
         </div>
         
-        <!-- Data Table -->
-        <div class="table-container">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h4 class="mb-0"><i class="bi bi-table me-2"></i>Returned Items Summary</h4>
-                <div class="text-muted">
-                    <span id="itemCount" class="badge bg-light text-dark">0 items</span>
-                </div>
-            </div>
-            
-            <div class="table-responsive">
-                <table class="table table-hover" id="returnsTable">
-                    <thead class="table-light">
-                        <tr>
-                            <th width="30%">
-                                <i class="bi bi-tags me-1"></i>Main Category
-                            </th>
-                            <th width="25%">
-                                <i class="bi bi-tag me-1"></i>Sub Category
-                            </th>
-                            <th width="25%">
-                                <i class="bi bi-stars me-1"></i>Flavour
-                            </th>
-                            <th width="20%" class="text-end">
-                                <i class="bi bi-arrow-return-right me-1"></i>Return Count
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody id="tableBody">
-                        <tr>
-                            <td colspan="4" class="text-center py-5">
-                                <div class="text-muted">
-                                    <i class="bi bi-inbox display-4 mb-3 d-block"></i>
-                                    <h5>No data loaded yet</h5>
-                                    <p class="mb-0">Use the filters above to load return data</p>
-                                </div>
-                            </td>
-                        </tr>
-                    </tbody>
-                    <tfoot id="tableFooter" style="display: none;">
-                        <tr class="table-active">
-                            <td colspan="3" class="text-end fw-bold">Total:</td>
-                            <td class="text-end fw-bold" id="tableTotal">0</td>
-                        </tr>
-                    </tfoot>
-                </table>
+        <!-- Category Cards Container -->
+        <div id="categoryCardsContainer">
+            <!-- Category cards will be inserted here -->
+            <div class="no-results" id="initialState">
+                <i class="bi bi-pie-chart"></i>
+                <h4>No data loaded yet</h4>
+                <p>Use the filters above to load return data</p>
             </div>
         </div>
         
-        <!-- Debug Panel (Can be removed in production) -->
+        <!-- Debug Panel -->
         <div class="mt-4">
             <button class="btn btn-sm btn-outline-secondary" onclick="toggleDebug()">
                 <i class="bi bi-bug"></i> Toggle Debug Info
@@ -310,12 +468,14 @@
         // Configuration
         const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzdgQNnl93Fzgm7F22T2q2l2OLymSUUixnpeNFs9JuD3dSv1h6sM8BkYwl_4U1IGPzF4w/exec';
         let currentData = null;
-        let availableDates = [];
         let availableLocations = [];
+        let allCategories = [];
         
         // DOM Elements
         const loadButton = document.getElementById('loadButton');
         const loadingSpinner = document.getElementById('loadingSpinner');
+        const searchInput = document.getElementById('searchInput');
+        const searchCategory = document.getElementById('searchCategory');
         
         // Initialize on page load
         document.addEventListener('DOMContentLoaded', function() {
@@ -340,6 +500,15 @@
             });
             
             document.getElementById('dateRangeFilter').addEventListener('change', loadData);
+            
+            // Search functionality
+            searchInput.addEventListener('input', function() {
+                filterAndDisplayData();
+            });
+            
+            searchCategory.addEventListener('change', function() {
+                filterAndDisplayData();
+            });
             
             // Keyboard shortcut (Ctrl + Enter to load data)
             document.addEventListener('keydown', function(e) {
@@ -487,26 +656,20 @@
                 console.error('Error loading data:', error);
                 showStatus(`Error: ${error.message}`, 'error');
                 
-                // Show error in table
-                document.getElementById('tableBody').innerHTML = `
-                    <tr>
-                        <td colspan="4" class="text-center py-5">
-                            <div class="alert alert-danger">
-                                <i class="bi bi-exclamation-triangle me-2"></i>
-                                <strong>Error loading data:</strong><br>
-                                ${error.message}
-                            </div>
-                            <button onclick="loadData()" class="btn btn-primary mt-2">
-                                <i class="bi bi-arrow-clockwise me-1"></i>Try Again
-                            </button>
-                        </td>
-                    </tr>
+                // Show error in container
+                document.getElementById('categoryCardsContainer').innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        <strong>Error loading data:</strong><br>
+                        ${error.message}
+                    </div>
+                    <button onclick="loadData()" class="btn btn-primary mt-2">
+                        <i class="bi bi-arrow-clockwise me-1"></i>Try Again
+                    </button>
                 `;
                 
                 // Update summary
-                document.getElementById('totalReturns').textContent = '0';
-                document.getElementById('itemCount').textContent = '0 items';
-                document.getElementById('tableFooter').style.display = 'none';
+                updateSummaryStats(0, 0, 0);
                 
             } finally {
                 showLoading(false);
@@ -515,94 +678,185 @@
         
         // Update the UI with data
         function updateUI(data) {
-            // Update total returns
+            // Update summary stats
             const totalReturns = data.totalReturns || 0;
-            document.getElementById('totalReturns').textContent = totalReturns.toLocaleString();
+            const items = data.items || [];
+            const categories = [...new Set(items.map(item => item.mainCategory).filter(Boolean))];
+            
+            updateSummaryStats(totalReturns, categories.length, items.length);
             
             // Update active filters display
             updateActiveFilters();
             
-            // Update item count
-            const itemCount = data.items?.length || 0;
-            document.getElementById('itemCount').textContent = `${itemCount} item${itemCount !== 1 ? 's' : ''}`;
-            
             // Update filter info
             updateFilterInfo();
             
-            // Populate table
-            const tableBody = document.getElementById('tableBody');
-            const tableFooter = document.getElementById('tableFooter');
+            // Group items by category
+            const groupedData = groupItemsByCategory(items);
             
-            if (!data.items || data.items.length === 0) {
-                tableBody.innerHTML = `
-                    <tr>
-                        <td colspan="4" class="text-center py-5">
-                            <div class="text-muted">
-                                <i class="bi bi-search display-4 mb-3 d-block"></i>
-                                <h5>No data found</h5>
-                                <p class="mb-0">Try different filters or check your data</p>
-                            </div>
-                        </td>
-                    </tr>
+            // Update search category dropdown
+            updateSearchCategoryFilter(categories);
+            
+            // Display category cards
+            displayCategoryCards(groupedData);
+            
+            // Store all categories for search functionality
+            allCategories = categories;
+        }
+        
+        // Group items by category
+        function groupItemsByCategory(items) {
+            const grouped = {};
+            
+            items.forEach(item => {
+                const category = item.mainCategory || 'Uncategorized';
+                if (!grouped[category]) {
+                    grouped[category] = {
+                        items: [],
+                        total: 0
+                    };
+                }
+                
+                grouped[category].items.push(item);
+                grouped[category].total += item.total || 0;
+            });
+            
+            // Sort categories by total returns (descending)
+            return Object.entries(grouped)
+                .sort(([, a], [, b]) => b.total - a.total)
+                .reduce((acc, [key, value]) => {
+                    acc[key] = value;
+                    return acc;
+                }, {});
+        }
+        
+        // Display category cards
+        function displayCategoryCards(groupedData) {
+            const container = document.getElementById('categoryCardsContainer');
+            
+            if (Object.keys(groupedData).length === 0) {
+                container.innerHTML = `
+                    <div class="no-results">
+                        <i class="bi bi-search"></i>
+                        <h4>No data found</h4>
+                        <p class="text-muted">Try different filters or check your data</p>
+                    </div>
                 `;
-                tableFooter.style.display = 'none';
                 return;
             }
             
-            // Filter and sort items
-            const validItems = data.items
-                .filter(item => item && item.total > 0 && item.mainCategory)
-                .sort((a, b) => b.total - a.total);
+            let cardsHTML = '';
+            const categoryColors = generateCategoryColors(Object.keys(groupedData));
             
-            if (validItems.length === 0) {
-                tableBody.innerHTML = `
-                    <tr>
-                        <td colspan="4" class="text-center py-5">
-                            <div class="text-warning">
-                                <i class="bi bi-exclamation-circle display-4 mb-3 d-block"></i>
-                                <h5>No valid data found</h5>
-                                <p class="mb-0">All items have 0 returns for the selected filters</p>
-                            </div>
-                        </td>
-                    </tr>
-                `;
-                tableFooter.style.display = 'none';
-                return;
-            }
-            
-            // Create table rows
-            let tableHTML = '';
-            let tableTotal = 0;
-            
-            validItems.forEach(item => {
-                tableTotal += item.total || 0;
+            Object.entries(groupedData).forEach(([category, data], index) => {
+                const categoryColor = categoryColors[category] || categoryColors.default;
                 
-                const percentage = totalReturns > 0 ? ((item.total / totalReturns) * 100).toFixed(1) : 0;
-                
-                tableHTML += `
-                    <tr>
-                        <td>
-                            <div class="fw-semibold">${escapeHtml(item.mainCategory || 'Unknown')}</div>
-                            <small class="text-muted">${percentage}% of total</small>
-                        </td>
-                        <td>${escapeHtml(item.subCategory || '—')}</td>
-                        <td>
-                            <span class="badge bg-light text-dark">
-                                ${escapeHtml(item.flavour || '—')}
-                            </span>
-                        </td>
-                        <td class="text-end">
-                            <span class="badge-custom bg-danger">${item.total.toLocaleString()}</span>
-                        </td>
-                    </tr>
+                cardsHTML += `
+                    <div class="category-card" data-category="${escapeHtml(category)}">
+                        <div class="category-header">
+                            <h4>
+                                <span class="color-indicator" style="background-color: ${categoryColor}"></span>
+                                ${escapeHtml(category)}
+                            </h4>
+                            <span class="category-total">${data.total.toLocaleString()} returns</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="category-table">
+                                <thead>
+                                    <tr>
+                                        <th width="40%">Sub Category</th>
+                                        <th width="30%">Flavour</th>
+                                        <th width="15%" class="text-end">Count</th>
+                                        <th width="15%" class="text-end">% of Category</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${data.items.map(item => {
+                                        const percentage = data.total > 0 ? ((item.total / data.total) * 100).toFixed(1) : 0;
+                                        return `
+                                            <tr>
+                                                <td>${escapeHtml(item.subCategory || '—')}</td>
+                                                <td>
+                                                    <span class="badge-custom primary">
+                                                        ${escapeHtml(item.flavour || '—')}
+                                                    </span>
+                                                </td>
+                                                <td class="text-end fw-semibold">${item.total.toLocaleString()}</td>
+                                                <td class="text-end text-muted">${percentage}%</td>
+                                            </tr>
+                                        `;
+                                    }).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
                 `;
             });
             
-            tableBody.innerHTML = tableHTML;
+            container.innerHTML = cardsHTML;
+        }
+        
+        // Filter and display data based on search
+        function filterAndDisplayData() {
+            if (!currentData || !currentData.items) return;
             
-            // Update footer
-            document.getElementById('tableTotal').textContent = tableTotal.toLocaleString();
-            tableFooter.style.display = 'table-row-group';
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            const selectedCategory = searchCategory.value;
+            
+            let filteredItems = currentData.items;
+            
+            // Filter by search term
+            if (searchTerm) {
+                filteredItems = filteredItems.filter(item => 
+                    (item.mainCategory && item.mainCategory.toLowerCase().includes(searchTerm)) ||
+                    (item.subCategory && item.subCategory.toLowerCase().includes(searchTerm)) ||
+                    (item.flavour && item.flavour.toLowerCase().includes(searchTerm))
+                );
+            }
+            
+            // Filter by selected category
+            if (selectedCategory !== 'all') {
+                filteredItems = filteredItems.filter(item => 
+                    item.mainCategory === selectedCategory
+                );
+            }
+            
+            // Update UI with filtered data
+            const totalReturns = filteredItems.reduce((sum, item) => sum + (item.total || 0), 0);
+            const categories = [...new Set(filteredItems.map(item => item.mainCategory).filter(Boolean))];
+            
+            updateSummaryStats(totalReturns, categories.length, filteredItems.length);
+            
+            // Group and display filtered items
+            const groupedData = groupItemsByCategory(filteredItems);
+            displayCategoryCards(groupedData);
+            
+            // Show search status
+            if (searchTerm || selectedCategory !== 'all') {
+                showStatus(`Showing ${filteredItems.length} items matching your search`, 'info');
+            }
+        }
+        
+        // Update search category filter dropdown
+        function updateSearchCategoryFilter(categories) {
+            searchCategory.innerHTML = '<option value="all">All Categories</option>';
+            
+            categories.sort().forEach(category => {
+                const option = document.createElement('option');
+                option.value = category;
+                option.textContent = category;
+                searchCategory.appendChild(option);
+            });
+        }
+        
+        // Update summary statistics
+        function updateSummaryStats(totalReturns, categoryCount, itemCount) {
+            document.getElementById('totalReturns').textContent = totalReturns.toLocaleString();
+            document.getElementById('totalCategories').textContent = categoryCount.toLocaleString();
+            document.getElementById('totalItems').textContent = itemCount.toLocaleString();
+            
+            const avgPerCategory = categoryCount > 0 ? Math.round(totalReturns / categoryCount) : 0;
+            document.getElementById('avgPerCategory').textContent = avgPerCategory.toLocaleString();
         }
         
         // Update active filters display
@@ -661,7 +915,25 @@
                 info = `Filtered by: ${parts.join(', ')}`;
             }
             
-            document.getElementById('filterInfo').innerHTML = `<i class="bi bi-info-circle me-1"></i>${info}`;
+            document.getElementById('filterInfo').textContent = info;
+        }
+        
+        // Generate colors for categories
+        function generateCategoryColors(categories) {
+            const colors = {
+                default: '#4361ee'
+            };
+            
+            const colorPalette = [
+                '#4361ee', '#3a0ca3', '#4cc9f0', '#2ec4b6', '#ff9f1c',
+                '#e71d36', '#7209b7', '#f72585', '#4ad66d', '#ff6b35'
+            ];
+            
+            categories.forEach((category, index) => {
+                colors[category] = colorPalette[index % colorPalette.length];
+            });
+            
+            return colors;
         }
         
         // Clear all filters
@@ -669,9 +941,16 @@
             document.getElementById('dateFilter').value = 'all';
             document.getElementById('locationFilter').value = 'all';
             document.getElementById('dateRangeFilter').value = 'all';
+            searchInput.value = '';
+            searchCategory.value = 'all';
             
             document.getElementById('activeFilters').style.display = 'none';
-            loadData();
+            
+            if (currentData) {
+                filterAndDisplayData();
+            } else {
+                loadData();
+            }
         }
         
         // Export data function
@@ -683,11 +962,11 @@
             
             try {
                 // Create CSV content
-                let csv = 'Main Category,Sub Category,Flavour,Return Count\n';
+                let csv = 'Main Category,Sub Category,Flavour,Return Count,Date,Location\n';
                 
                 if (currentData.items && currentData.items.length > 0) {
                     currentData.items.forEach(item => {
-                        csv += `"${item.mainCategory || ''}","${item.subCategory || ''}","${item.flavour || ''}",${item.total || 0}\n`;
+                        csv += `"${item.mainCategory || ''}","${item.subCategory || ''}","${item.flavour || ''}",${item.total || 0},"${item.date || ''}","${item.location || ''}"\n`;
                     });
                 }
                 
@@ -715,11 +994,11 @@
             if (show) {
                 loadButton.disabled = true;
                 loadingSpinner.style.display = 'inline-block';
-                loadButton.classList.add('loading');
+                loadingSpinner.innerHTML = '<div class="loading"></div>';
             } else {
                 loadButton.disabled = false;
                 loadingSpinner.style.display = 'none';
-                loadButton.classList.remove('loading');
+                loadingSpinner.innerHTML = '';
             }
         }
         
